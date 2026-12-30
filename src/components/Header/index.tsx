@@ -1,16 +1,30 @@
-"use client";
-
-import { useState } from "react";
-import Navbar from "@/src/components/Navigation/Navbar";
-import Sidebar from "@/src/components/Navigation/Sidebar"; 
+import Image from "next/image";
+import Link from "next/link";
+import { site } from "@/src/lib/site";
+import CommandPalette from "./CommandPalette";
+import SoundToggle from "./SoundToggle";
+import ThemeToggle from "./ThemeToggle";
 
 export default function Header() {
-  const [open, setOpen] = useState(false);
-
   return (
     <header>
-      <Navbar onOpen={() => setOpen(true)} />
-        <Sidebar open={open} onClose={() => setOpen(false)} />
+      <Link className="logo" href="/">
+        <Image
+          src="/icon.svg"
+          alt={`${site.name}, página inicial`}
+          width={46}
+          height={38}
+        />
+      </Link>
+
+      <nav aria-label="Principal">
+        <Link href="/#projetos">Projetos</Link>
+        <Link href="/#experiencia">Experiência</Link>
+        <Link href="/#contato">Contato</Link>
+        <CommandPalette />
+        <SoundToggle />
+        <ThemeToggle />
+      </nav>
     </header>
   );
 }

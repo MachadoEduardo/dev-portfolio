@@ -1,35 +1,16 @@
 import type { Metadata } from "next";
-import {
-  DM_Sans,
-  Geist,
-  Geist_Mono,
-  Gowun_Dodum,
-  Space_Grotesk,
-} from "next/font/google";
+import { DM_Sans, Space_Grotesk } from "next/font/google";
 import "@/src/styles/globals.css";
+import { site } from "@/src/lib/site";
+import { themeScript } from "@/src/lib/theme";
+import Companion from "../components/Companion";
 import Header from "../components/Header";
-import "devicon/devicon.min.css";
 import Footer from "../components/Footer";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 const dmSans = DM_Sans({
   variable: "--font-dmsans",
   subsets: ["latin"],
-});
-
-const gowunDodum = Gowun_Dodum({
-  variable: "--font-gowun",
-  weight: "400",
-  subsets: ["latin"],
+  axes: ["opsz"],
 });
 
 const spaceGrotesk = Space_Grotesk({
@@ -38,11 +19,19 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Edu, The Dev",
-  description: "Portfólio Profissional de Eduardo Henrique Cioli Machado",
-  icons: {
-    icon: "/icon.svg",
-    shortcut: "/icon.svg",
+  metadataBase: new URL(site.url),
+  title: {
+    default: site.title,
+    template: `%s | ${site.name}`,
+  },
+  description: site.description,
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    siteName: site.name,
+  },
+  twitter: {
+    card: "summary_large_image",
   },
 };
 
@@ -53,15 +42,28 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="pt-br"
-      className={`${geistSans.variable} ${geistMono.variable} ${dmSans.variable} ${gowunDodum.variable} ${spaceGrotesk.variable} h-full antialiased`}
+      lang="pt-BR"
+      className={`${dmSans.variable} ${spaceGrotesk.variable}`}
+      data-theme="light"
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
+        <a href="#conteudo" className="skip-link">
+          Pular para o conteúdo
+        </a>
+
         <Header />
 
-        <main>{children}</main>
+        <main id="conteudo" tabIndex={-1}>
+          {children}
+        </main>
 
         <Footer />
+        <Companion />
       </body>
     </html>
   );

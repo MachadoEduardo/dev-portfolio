@@ -1,175 +1,160 @@
 "use client";
 
-import { useRef, useCallback } from "react";
-import Image from "next/image";
-import Button from "@/src/components/Button";
+import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
+import Icon from "@/src/components/Icon";
+import { prefersReducedMotion } from "@/src/lib/browser";
+import { sound } from "@/src/lib/sound";
+import { projects } from "./data";
+import Volume from "./Volume";
 
-import {
-  motion,
-  useScroll,
-  useSpring,
-  useTransform,
-  useReducedMotion,
-} from "motion/react";
+const SWIPE_DISTANCE = 45;
 
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Pagination, A11y } from "swiper/modules";
-import type { Swiper as SwiperType } from "swiper";
-
-import "swiper/css";
-import "swiper/css/pagination";
-
-import { projects } from "../Projects/data";
-
-function useReveal(
-  progress: ReturnType<typeof useScroll>["scrollYProgress"],
-  start: number,
-  end: number,
-  fromY = 40,
-) {
-  const shouldReduceMotion = useReducedMotion();
-
-  const opacity = useTransform(progress, [start, end], [0, 1]);
-
-  const y = useTransform(
-    progress,
-    [start, end],
-    shouldReduceMotion ? [0, 0] : [fromY, 0],
-  );
-
-  return {
-    opacity,
-    y,
-  };
+function focusCover(volume: HTMLElement, side: "front" | "inside") {
+  volume
+    .querySelector<HTMLElement>(`.cover-${side}`)
+    ?.focus({ preventScroll: true });
 }
 
-export function Projects() {
-  const swiperRef = useRef<SwiperType | null>(null);
-  const sectionRef = useRef<HTMLElement | null>(null);
+function getPosition(index: number, activeIndex: number) {
+  const distance = (index - activeIndex + projects.length) % projects.length;
+  return distance === projects.length - 1 ? -1 : distance;
+}
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start 85%", "end 70%"],
-  });
+export default function Projects() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isOpen, setIsOpen] = useState(false);
+  const touchStartX = useRef(0);
 
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 24,
-    mass: 0.4,
-  });
+  function show(index: number) {
+    if (index === activeIndex) return;
+    sound.hover(index * 2);
+    setActiveIndex(index);
+    setIsOpen(false);
+  }
 
-  const legend = useReveal(smoothProgress, 0, 0.12, 18);
+  // flushSync: o outro lado da capa só recebe foco depois de deixar de ser inert.
+  function open(volume: HTMLElement, index: number) {
+    if (index !== activeIndex) {
+      show(index);
+      return;
+    }
+    sound.page();
+    flushSync(() => setIsOpen(true));
+    focusCover(volume, "inside");
+  }
 
-  const title = useReveal(smoothProgress, 0.05, 0.18, 24);
+  function close(volume: HTMLElement) {
+    sound.page();
+    flushSync(() => setIsOpen(false));
+    focusCover(volume, "front");
+  }
 
-  const slider = useReveal(smoothProgress, 0.12, 0.3, 40);
+  function tilt(event: React.PointerEvent<HTMLDivElement>) {
+    if (event.pointerType !== "mouse" || prefersReducedMotion()) return;
+    const stage = event.currentTarget;
+    const box = stage.getBoundingClientRect();
+    const x = ((event.clientX - box.left) / box.width) * 2 - 1;
+    const y = ((event.clientY - box.top) / box.height) * 2 - 1;
+    stage.classList.add("is-tracking");
+    stage.style.setProperty("--gy", x.toFixed(3));
+    stage.style.setProperty("--gx", y.toFixed(3));
+  }
 
-  const handlePrev = useCallback(() => {
-    swiperRef.current?.slidePrev();
-  }, []);
+  function resetTilt(event: React.PointerEvent<HTMLDivElement>) {
+    const stage = event.currentTarget;
+    stage.classList.remove("is-tracking");
+    stage.style.setProperty("--gy", "0");
+    stage.style.setProperty("--gx", "0");
+  }
 
-  const handleNext = useCallback(() => {
-    swiperRef.current?.slideNext();
-  }, []);
+  function swipe(event: React.TouchEvent) {
+    const distance = event.changedTouches[0].clientX - touchStartX.current;
+    if (Math.abs(distance) < SWIPE_DISTANCE) return;
+    const step = distance < 0 ? 1 : projects.length - 1;
+    show((activeIndex + step) % projects.length);
+  }
 
   return (
-    <section id="projetos" className="section-projects" ref={sectionRef}>
-      <div className="container mx-auto">
-        <motion.span className="section-top-legend" style={legend}>
-          PROJETOS
-        </motion.span>
+    <section
+      className="section"
+      id="projetos"
+      aria-labelledby="titulo-projetos"
+      data-hint="Clique no volume para abrir."
+    >
+      <h2 id="titulo-projetos">Projetos</h2>
 
-        <motion.div className="flex items-end justify-between" style={title}>
-          <h2 className="section-title text-2xl lg:text-4xl font-bold">
-            O que eu andei construindo
-          </h2>
-
-          <div className="projects-top-pagination">
-            <button
-              onClick={handlePrev}
-              className="button-projects-swiper"
-              aria-label="Projeto anterior"
+      <div className="showcase">
+        <ul>
+          {projects.map((project, index) => (
+            <li
+              key={project.name}
+              className="project"
+              data-active={index === activeIndex || undefined}
+              onPointerEnter={() => show(index)}
+              onFocus={() => show(index)}
             >
-              <Image
-                src="/icons/chevron_left_icon_white.svg"
-                alt=""
-                width={40}
-                height={40}
-              />
-            </button>
+              <h3>
+                <a
+                  href={project.demo ?? project.code}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {project.name} <Icon name="arrow" />
+                </a>
+              </h3>
+              <p>{project.summary}</p>
+              <div className="actions">
+                {project.demo && (
+                  <a
+                    className="btn btn-primary"
+                    href={project.demo}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Testar o {project.name}
+                  </a>
+                )}
+                <a
+                  className="btn"
+                  href={project.code}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Código do ${project.name}`}
+                >
+                  <Icon name="github" /> Código
+                </a>
+              </div>
+            </li>
+          ))}
+        </ul>
 
-            <button
-              onClick={handleNext}
-              className="button-projects-swiper"
-              aria-label="Próximo projeto"
-            >
-              <Image
-                src="/icons/chevron_right_icon_white.svg"
-                alt=""
-                width={40}
-                height={40}
-              />
-            </button>
-          </div>
-        </motion.div>
-
-        <motion.div className="projects-content" style={slider}>
-          <Swiper
-            onSwiper={(swiper) => {
-              swiperRef.current = swiper;
-            }}
-            modules={[Pagination, A11y]}
-            slidesPerView={1}
-            loop={projects.length > 1}
-            pagination={{
-              el: ".projects-dots",
-              bulletClass: "swiper-pagination-bullet",
-              bulletActiveClass: "swiper-pagination-bullet-active",
-              clickable: true,
-            }}
-            a11y={{ enabled: true }}
-          >
-            {projects.map((project) => (
-              <SwiperSlide key={project.id}>
-                <article className="project-slide">
-                  <div className="projet-mockup">
-                    <Image
-                      src={project.mockupSrc}
-                      alt={project.mockupAlt}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 50vw"
-                      className="object-cover"
-                      priority={project.id === projects[0].id}
-                    />
-                  </div>
-
-                  <div className="about-project">
-                    <ul
-                      className="project-techs"
-                      aria-label="Tecnologias utilizadas"
-                    >
-                      {project.techs.map((tech) => (
-                        <li key={tech}>
-                          <span>{tech}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <h3>{project.name}</h3>
-
-                    <p>{project.description}</p>
-
-                    <Button href={project.href} variant="secondary">
-                      Ver código
-                    </Button>
-                  </div>
-                </article>
-              </SwiperSlide>
-            ))}
-          </Swiper>
-
-          <div className="projects-dots" />
-        </motion.div>
+        <div
+          className="book-stage"
+          onPointerMove={tilt}
+          onPointerLeave={resetTilt}
+          onTouchStart={(event) => {
+            touchStartX.current = event.touches[0].clientX;
+          }}
+          onTouchEnd={swipe}
+          onKeyDown={(event) => {
+            const volume =
+              event.currentTarget.querySelector<HTMLElement>(".is-open");
+            if (event.key === "Escape" && volume) close(volume);
+          }}
+        >
+          {projects.map((project, index) => (
+            <Volume
+              key={project.name}
+              project={project}
+              number={index + 1}
+              position={getPosition(index, activeIndex)}
+              isOpen={isOpen && index === activeIndex}
+              onOpen={(volume) => open(volume, index)}
+              onClose={close}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );

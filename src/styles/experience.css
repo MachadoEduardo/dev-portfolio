@@ -1,0 +1,61 @@
+.timeline {
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+  position: relative;
+}
+.timeline li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 2rem;
+  padding: 0 0 2.75rem 2.25rem;
+}
+.timeline li::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0.6rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+.timeline li:first-child::before {
+  background: var(--accent);
+  box-shadow: 0 0 0 5px rgb(var(--dot) / 0.16);
+}
+.timeline li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 1.1rem;
+  bottom: -0.6rem;
+  width: 3px;
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 0 / 100%
+    100% var(--line);
+}
+.timeline .when {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  padding-top: 0.15rem;
+}
+.timeline h3 {
+  font-size: 1.375rem;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+.results {
+  display: grid;
+  gap: 1.75rem;
+}
+.results dt {
+  font-family: var(--font-spacegrot), sans-serif;
+  font-size: clamp(1.75rem, 2.6vw, 2.375rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  color: var(--name);
+}
+.results dd {
+  margin: 0.4rem 0 0;
+}

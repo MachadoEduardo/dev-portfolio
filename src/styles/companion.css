@@ -1,0 +1,68 @@
+.companion {
+  position: fixed;
+  z-index: 7;
+  left: 0;
+  bottom: 10px;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.4s,
+    visibility 0.4s;
+  pointer-events: none;
+}
+.companion.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+.companion button {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 6px 18px -6px rgb(15 15 30 / 0.25);
+  pointer-events: auto;
+}
+.companion img {
+  width: 38px;
+}
+.balloon {
+  position: absolute;
+  left: 10px;
+  bottom: calc(100% + 14px);
+  width: max-content;
+  max-width: 15rem;
+  padding: 0.55rem 0.9rem;
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    500 0.9375rem/1.3 var(--font-spacegrot),
+    sans-serif;
+  opacity: 0;
+  scale: 0.6;
+  transform-origin: 14px 120%;
+  transition:
+    opacity 0.2s,
+    scale 0.45s var(--bouncy);
+}
+.balloon::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  bottom: -8px;
+  width: 11px;
+  height: 11px;
+  border: solid var(--ink);
+  border-width: 0 2px 2px 0;
+  background: var(--paper);
+  rotate: 45deg;
+}
+.balloon.is-talking {
+  opacity: 1;
+  scale: 1;
+}

@@ -1,0 +1,22 @@
+.city {
+  position: relative;
+  margin-top: 1rem;
+}
+.city canvas {
+  width: 100%;
+  height: clamp(300px, 40vw, 500px);
+  display: block;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.city canvas:active {
+  cursor: grabbing;
+}
+.city-day {
+  margin-top: 0.5rem;
+  min-height: 1.5em;
+  font-variant-numeric: tabular-nums;
+}
+.city-day strong {
+  font-weight: 600;
+}

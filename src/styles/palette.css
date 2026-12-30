@@ -1,0 +1,57 @@
+.palette {
+  width: min(34rem, 92vw);
+  margin: 14vh auto auto;
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  background: var(--paper);
+  color: var(--ink);
+  overflow: hidden;
+}
+.palette::backdrop {
+  background: rgb(10 10 20 / 0.45);
+}
+.palette input {
+  width: 100%;
+  height: 60px;
+  padding: 0 1.25rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.125rem;
+  outline: 0;
+}
+.palette input::placeholder {
+  color: var(--muted);
+}
+.palette ul {
+  max-height: 50vh;
+  overflow: auto;
+  padding: 0.5rem;
+}
+.palette li {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 0.85rem;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.palette li[aria-selected="true"] {
+  background: var(--button);
+  color: var(--on-button);
+}
+.palette .palette-empty {
+  padding: 1rem 1.25rem;
+  color: var(--muted);
+}
+.palette:focus {
+  outline: 0;
+}
+.palette[open] {
+  animation: pop-in 0.3s var(--smooth);
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    translate: 0 -12px;
+    scale: 0.96;
+  }
+}
