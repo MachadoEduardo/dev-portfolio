@@ -1,0 +1,6 @@
+.section {
+  padding: clamp(5rem, 9vw, 8.5rem) var(--gutter) 0;
+}
+.muted {
+  color: var(--muted);
+}

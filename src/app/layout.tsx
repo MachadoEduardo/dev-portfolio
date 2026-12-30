@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { DM_Sans, Space_Grotesk } from "next/font/google";
 import "@/src/styles/globals.css";
 import { site } from "@/src/lib/site";
+import { themeScript } from "@/src/lib/theme";
 import Header from "../components/Header";
 import "devicon/devicon.min.css";
 import Footer from "../components/Footer";
@@ -9,6 +10,7 @@ import Footer from "../components/Footer";
 const dmSans = DM_Sans({
   variable: "--font-dmsans",
   subsets: ["latin"],
+  axes: ["opsz"],
 });
 
 const spaceGrotesk = Space_Grotesk({
@@ -41,13 +43,15 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${dmSans.variable} ${spaceGrotesk.variable} h-full antialiased`}
+      className={`${dmSans.variable} ${spaceGrotesk.variable}`}
+      data-theme="light"
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
-        <a
-          href="#conteudo"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-100 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-dev-main"
-        >
+        <a href="#conteudo" className="skip-link">
           Pular para o conteúdo
         </a>
 
