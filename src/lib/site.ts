@@ -11,5 +11,6 @@ export const site = {
   email: "05eduardomachado@gmail.com",
   linkedin: "https://www.linkedin.com/in/eduardohcm/",
   github: "https://github.com/MachadoEduardo",
+  githubUser: "MachadoEduardo",
   cv: "/documents/CV_Eduardo_Henrique.pdf",
 } as const;

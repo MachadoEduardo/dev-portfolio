@@ -1,0 +1,58 @@
+.tools-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+.tools li {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.3rem;
+  width: 92px;
+  height: 92px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--paper);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  user-select: none;
+}
+.tools img {
+  width: 36px;
+  height: 36px;
+  pointer-events: none;
+}
+.tools .on-white {
+  padding: 4px;
+  border-radius: 9px;
+  background: #fff;
+}
+.tools.is-loose {
+  position: relative;
+  display: block;
+  height: 320px;
+  border-bottom: 3px solid var(--ink);
+  overflow: hidden;
+  margin-top: 0;
+}
+.is-loose li {
+  position: absolute;
+  left: 0;
+  top: 0;
+  cursor: grab;
+  touch-action: none;
+  box-shadow: 0 10px 22px -14px rgb(15 15 40 / 0.55);
+  will-change: transform;
+}
+.is-loose li:active {
+  cursor: grabbing;
+  border-color: var(--accent);
+}

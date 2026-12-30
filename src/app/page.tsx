@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { site } from "@/src/lib/site";
 import Hero from '@/src/app/sections/Hero'
-import AboutMe from './sections/AboutMe';
+import Contributions from './sections/Contributions';
+import Experience from './sections/Experience';
 import Testimonials from './sections/Testimonials';
 import Contact from './sections/Contact';
 import Projects from './sections/Projects';
 import RumoDemo from './sections/RumoDemo';
+import Tools from './sections/Tools';
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -35,9 +37,11 @@ export default function Home() {
         }}
       />
       <Hero/>
-      <AboutMe/>
       <Projects/>
       <RumoDemo/>
+      <Experience/>
+      <Contributions/>
+      <Tools/>
       <Testimonials/>
       <Contact/>
     </div>
