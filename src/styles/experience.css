@@ -44,3 +44,18 @@
   line-height: 1.2;
   letter-spacing: -0.035em;
 }
+.results {
+  display: grid;
+  gap: 1.75rem;
+}
+.results dt {
+  font-family: var(--font-spacegrot), sans-serif;
+  font-size: clamp(1.75rem, 2.6vw, 2.375rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  color: var(--name);
+}
+.results dd {
+  margin: 0.4rem 0 0;
+}

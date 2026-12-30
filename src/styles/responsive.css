@@ -54,6 +54,9 @@
     grid-template-columns: 1fr;
     gap: 0.35rem;
   }
+  .timeline li > .results {
+    margin-top: 1rem;
+  }
   .timeline li > p:last-child:not(.when) {
     margin-top: 0.5rem;
   }
