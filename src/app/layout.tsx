@@ -3,6 +3,7 @@ import { DM_Sans, Space_Grotesk } from "next/font/google";
 import "@/src/styles/globals.css";
 import { site } from "@/src/lib/site";
 import { themeScript } from "@/src/lib/theme";
+import Companion from "../components/Companion";
 import Header from "../components/Header";
 import "devicon/devicon.min.css";
 import Footer from "../components/Footer";
@@ -62,6 +63,7 @@ export default function RootLayout({
         </main>
 
         <Footer />
+        <Companion />
       </body>
     </html>
   );

@@ -1,0 +1,33 @@
+.contact {
+  position: relative;
+  margin-top: clamp(4rem, 8vw, 7rem);
+  padding: clamp(5rem, 9vw, 8rem) 0 0;
+  text-align: center;
+  overflow: clip;
+}
+.contact h2 {
+  font-size: clamp(3rem, 7.4vw, 6.5rem);
+  color: var(--name);
+}
+.contact p {
+  margin-top: 1.25rem;
+  color: var(--muted);
+  font-size: 1.125rem;
+}
+.contact .actions {
+  justify-content: center;
+}
+.paper-sea {
+  display: block;
+  width: 100%;
+  height: clamp(300px, 40vw, 540px);
+  margin-top: 1rem;
+  cursor: grab;
+  touch-action: pan-y;
+}
+footer {
+  padding: 1.25rem 1rem 5.25rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
