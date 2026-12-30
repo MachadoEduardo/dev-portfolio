@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "./legacy.css";
 @import "./base.css";
 @import "./header.css";
 @import "./hero.css";

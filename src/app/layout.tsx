@@ -5,7 +5,6 @@ import { site } from "@/src/lib/site";
 import { themeScript } from "@/src/lib/theme";
 import Companion from "../components/Companion";
 import Header from "../components/Header";
-import "devicon/devicon.min.css";
 import Footer from "../components/Footer";
 
 const dmSans = DM_Sans({
@@ -46,6 +45,7 @@ export default function RootLayout({
       lang="pt-BR"
       className={`${dmSans.variable} ${spaceGrotesk.variable}`}
       data-theme="light"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <head>

@@ -1,64 +1,41 @@
-Eduardo Henrique — Dev Portfolio
+# Eduardo Machado, portfólio
 
-Overview
-----------------
-This repository hosts a personal portfolio built with Next.js (App Router) and TypeScript. It demonstrates responsive design, performance-minded assets, accessible navigation, animation, and component-driven structure.
+Site pessoal com visual de mangá: retícula em canvas, projetos em volumes 3D, uma simulação da nota do [Rumo](https://github.com/MachadoEduardo/rumo) e as contribuições do GitHub em uma cidade 3D.
 
-Tech stack
-----------------
-- Next.js (App Router)
-- React + TypeScript
-- Tailwind CSS
-- PostCSS
-- Swiper (carousels)
-- Motion / animations
+No ar em [eduardomachado.vercel.app](https://eduardomachado.vercel.app).
 
-Quick start
-----------------
-Prerequisites: Node.js 20.9+ and npm.
+## Tecnologias
 
-1. Install dependencies:
+- Next.js (App Router), React e TypeScript
+- Tailwind CSS e CSS por seção
+- Canvas 2D, CSS 3D e Web Audio, sem bibliotecas de animação
+
+## Como rodar
+
+Precisa do Node.js 20.9 ou mais novo. Não usa variáveis de ambiente.
 
 ```bash
 npm install
-```
-
-2. Run development server:
-
-```bash
 npm run dev
 ```
 
-Build & Production
-----------------
+Antes de enviar uma mudança:
+
 ```bash
+npm run lint
 npm run build
-npm run start
 ```
 
-Project structure
-----------------
-- `src/app/` — Next.js App Router pages, layout, and portfolio sections
-- `src/components/` — Reusable UI components (Header, Footer, Button, etc.)
-- `src/styles/` — Tailwind global styles and design tokens
-- `src/types/` — Shared TypeScript declarations
-- `public/` — Static images, icons, and documents
+## Estrutura
 
-Notes & troubleshooting
-----------------
-- Tailwind CSS is configured through `@tailwindcss/postcss` in `postcss.config.mjs`.
-- If build fails due to missing packages (e.g., `framer-motion` vs `motion`), install the expected package or align imports.
+- `src/app/`: página, metadados e seções
+- `src/components/`: topo, menu de atalhos, ícones, rodapé e o rosto do logo
+- `src/lib/`: dados do site, tema, sons e leitura das contribuições do GitHub
+- `src/styles/`: um arquivo de estilo por seção
+- `public/`: imagens, ícones e CV
 
-Recommended improvements
-----------------
-- Add CI workflow (lint/build/test) — provide GitHub Actions for continuous checks.
-- Add a `tailwind.config.cjs` customizing theme tokens and safelist if needed.
-- Add lightweight unit tests (React Testing Library) and accessibility checks (axe).
+As contribuições são lidas do perfil público do GitHub uma vez por dia. Se a leitura falhar, o site usa a cópia em `src/lib/contributions.snapshot.json`.
 
-Contact
-----------------
-Eduardo Henrique — find me on LinkedIn: https://www.linkedin.com/in/eduardohcm/
+## Contato
 
-License
-----------------
-This repository is the author's portfolio. Use the code as reference; no license provided.
+[LinkedIn](https://www.linkedin.com/in/eduardohcm/)

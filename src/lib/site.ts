@@ -7,7 +7,7 @@ export const site = {
   description:
     "Desenvolvedor full stack em Ponta Grossa, PR. Crio aplicações web, automações e integrações com IA usando React, Next.js, Node.js, Python e Laravel.",
   headline:
-    "Crio aplicações web, automações e integrações com IA para reduzir trabalho manual. Hoje, na MM Tech.",
+    "Faço sistemas web e automações na MM Tech. Criei o Rumo, que usa IA para comparar currículos com vagas.",
   email: "05eduardomachado@gmail.com",
   linkedin: "https://www.linkedin.com/in/eduardohcm/",
   github: "https://github.com/MachadoEduardo",
