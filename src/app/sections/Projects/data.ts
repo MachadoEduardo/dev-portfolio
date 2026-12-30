@@ -36,6 +36,7 @@ export const projects: Project[] = [
     name: "Fillobby",
     summary:
       "Ajuda grupos de amigos a escolher o que jogar e ver quem está pronto.",
+    demo: "https://fillobby-frontend.vercel.app",
     code: "https://github.com/MachadoEduardo/fillobby-frontend",
     cover: {
       color: "#0f0f0f",
