@@ -4,7 +4,15 @@ import Image from "next/image";
 import { useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Mousewheel } from "swiper/modules";
-import { motion, useScroll, useSpring, useTransform } from "motion/react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "motion/react";
+
+import Chevron from "@/src/components/Button/Chevron";
 
 const testimonials = [
   {
@@ -44,8 +52,14 @@ function useRevealRange(
   end: number,
   fromY = 14,
 ) {
+  const shouldReduceMotion = useReducedMotion();
+
   const opacity = useTransform(progress, [start, end], [0, 1]);
-  const y = useTransform(progress, [start, end], [fromY, 0]);
+  const y = useTransform(
+    progress,
+    [start, end],
+    shouldReduceMotion ? [0, 0] : [fromY, 0],
+  );
 
   return { opacity, y };
 }
@@ -105,13 +119,7 @@ export default function Testimonials() {
             className="testimonial-prev absolute left-0 top-1/2 z-10 -translate-y-1/2"
             aria-label="Voltar"
           >
-            <Image
-              src="/icons/chevron_left_icon_white.svg"
-              alt="Voltar"
-              width={0}
-              height={0}
-              className="h-5 w-auto"
-            />
+            <Chevron direction="left" />
           </button>
 
           <button
@@ -119,13 +127,7 @@ export default function Testimonials() {
             className="testimonial-next absolute right-0 top-1/2 z-10 -translate-y-1/2"
             aria-label="Avançar"
           >
-            <Image
-              src="/icons/chevron_right_icon_white.svg"
-              alt="Avançar"
-              width={0}
-              height={0}
-              className="h-5 w-auto"
-            />
+            <Chevron direction="right" />
           </button>
 
           <Swiper

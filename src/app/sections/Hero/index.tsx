@@ -1,17 +1,31 @@
-export default function Home() {
+import Image from "next/image";
+import Button from "@/src/components/Button";
+import { site } from "@/src/lib/site";
+
+export default function Hero() {
   return (
     <section id="inicio" className="section-home-hero">
-      <div className="home-hero-banner container">
-        <picture>
-          {/* <source media="(max-width: 639px)" srcSet="/images/banner_mobile.png" />
+      <div className="home-hero-content container">
+        <div>
+          <h1>{site.name}</h1>
+          <p className="home-hero-role">{site.role}</p>
+          <p className="home-hero-headline">{site.headline}</p>
 
-          <source media="(max-width: 1023px)" srcSet="/images/banner_tablet.png" /> */}
+          <div className="home-hero-actions">
+            <Button href="#projetos">Ver projetos</Button>
+            <Button href={site.cv} variant="secondary" download>
+              Baixar CV
+            </Button>
+          </div>
+        </div>
 
-          <img
-            src="/images/port_banner_web.png"
-            alt="Banner principal"
-          />
-        </picture>
+        <Image
+          src="/images/hero_illustration.webp"
+          alt=""
+          width={580}
+          height={755}
+          loading="eager"
+        />
       </div>
     </section>
   );

@@ -3,7 +3,14 @@
 import Button from "@/src/components/Button";
 import Image from "next/image";
 import { useRef } from "react";
-import { motion, useScroll, useSpring, useTransform } from "motion/react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "motion/react";
+import { site } from "@/src/lib/site";
 
 function useReveal(
   progress: ReturnType<typeof useScroll>["scrollYProgress"],
@@ -11,8 +18,14 @@ function useReveal(
   end: number,
   fromY = 16,
 ) {
+  const shouldReduceMotion = useReducedMotion();
+
   const opacity = useTransform(progress, [start, end], [0, 1]);
-  const y = useTransform(progress, [start, end], [fromY, 0]);
+  const y = useTransform(
+    progress,
+    [start, end],
+    shouldReduceMotion ? [0, 0] : [fromY, 0],
+  );
 
   return { opacity, y };
 }
@@ -83,7 +96,7 @@ export default function Contact() {
               }}
             >
               <Button
-                href="/documents/CV_Eduardo_Henrique.pdf"
+                href={site.cv}
                 variant="secondary"
                 download
               >
@@ -109,7 +122,7 @@ export default function Contact() {
 
         <div className="medias-container">
           <motion.a
-            href="mailto:05eduardomachado@gmail.com"
+            href={`mailto:${site.email}`}
             className="email-contact"
             style={{
               opacity: media1.opacity,
@@ -118,7 +131,7 @@ export default function Contact() {
           >
             <Image
               src="/icons/arrow_link_icon_black.svg"
-              alt="Redirecionar"
+              alt=""
               width={0}
               height={0}
               className="button-redirect"
@@ -136,12 +149,12 @@ export default function Contact() {
                 <p>E-mail</p>
               </div>
 
-              <p className="contact-info">05eduardomachado@gmail.com</p>
+              <p className="contact-info">{site.email}</p>
             </div>
           </motion.a>
 
           <motion.a
-            href="https://www.linkedin.com/in/eduardohcm/"
+            href={site.linkedin}
             target="_blank"
             rel="noreferrer"
             className="linkedin-contact"
@@ -152,7 +165,7 @@ export default function Contact() {
           >
             <Image
               src="/icons/arrow_link_icon_black.svg"
-              alt="Redirecionar"
+              alt=""
               width={0}
               height={0}
               className="button-redirect"
@@ -170,12 +183,12 @@ export default function Contact() {
                 <p>LinkedIn</p>
               </div>
 
-              <p className="contact-info">linkedin.com/in/eduardohcm/</p>
+              <p className="contact-info">{site.linkedin.replace("https://www.", "")}</p>
             </div>
           </motion.a>
 
           <motion.a
-            href="https://www.github.com/MachadoEduardo"
+            href={site.github}
             target="_blank"
             rel="noreferrer"
             className="github-contact"
@@ -186,7 +199,7 @@ export default function Contact() {
           >
             <Image
               src="/icons/arrow_link_icon_black.svg"
-              alt="Redirecionar"
+              alt=""
               width={0}
               height={0}
               className="button-redirect"
@@ -204,7 +217,7 @@ export default function Contact() {
                 <p>GitHub</p>
               </div>
 
-              <p className="contact-info">github.com/MachadoEduardo</p>
+              <p className="contact-info">{site.github.replace("https://", "")}</p>
             </div>
           </motion.a>
         </div>

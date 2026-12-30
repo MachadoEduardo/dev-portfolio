@@ -1,20 +1,22 @@
 import Image from "next/image";
 import { menu } from "../Navigation/utils/menu";
 import Link from "next/link";
+import { site } from "@/src/lib/site";
 
 export default function Footer() {
+  // Página estática: o ano é fixado no build e só muda no próximo deploy.
+  const year = new Date().getFullYear();
+
   return (
-    <section
-      className="dev-footer"
-    >
+    <footer className="dev-footer">
       <div className="footer-content container">
         <div className="footer-logo-container">
           <div className="footer-logo">
-            <p> Edu, The Dev </p>
+            <p>{site.name}</p>
             <div className="dot"></div>
           </div>
 
-          <p className="footer-position"> Desenvolvedor Fullstack </p>
+          <p className="footer-position">{site.role}</p>
         </div>
 
         <ul className="footer-menu">
@@ -28,7 +30,7 @@ export default function Footer() {
         <div className="footer-actions">
           <div className="footer-socials">
             <a
-              href="https://www.linkedin.com/in/eduardohcm/"
+              href={site.linkedin}
               target="_blank"
               rel="noreferrer"
             >
@@ -42,7 +44,7 @@ export default function Footer() {
             </a>
 
             <a
-              href="https://github.com/MachadoEduardo"
+              href={site.github}
               target="_blank"
               rel="noreferrer"
             >
@@ -56,9 +58,9 @@ export default function Footer() {
             </a>
           </div>
 
-          <p className="footer-copyright"> © 2026 Edu, The Dev. Todos os direitos reservados. </p>
+          <p className="footer-copyright"> © {year} {site.name}. Todos os direitos reservados. </p>
         </div>
       </div>
-    </section>
+    </footer>
   );
 }

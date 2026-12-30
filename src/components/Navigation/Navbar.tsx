@@ -6,12 +6,14 @@ import Image from "next/image";
 import { motion, useScroll, useSpring } from "motion/react";
 import { useEffect, useState } from "react";
 import { useActiveSection } from "./hooks/useActiveSection";
+import { site } from "@/src/lib/site";
 
-type LNavbarProps = {
+type NavbarProps = {
+  open: boolean;
   onOpen: () => void;
 };
 
-export default function LNavbar({ onOpen }: LNavbarProps) {
+export default function Navbar({ open, onOpen }: NavbarProps) {
   const { scrollYProgress, scrollY } = useScroll();
 
   const progressScaleX = useSpring(scrollYProgress, {
@@ -34,6 +36,7 @@ export default function LNavbar({ onOpen }: LNavbarProps) {
   return (
     <motion.nav
       className="dev-navbar"
+      aria-label="Principal"
       animate={{
         backgroundColor: isScrolled
           ? "rgba(255,255,255,0.9)"
@@ -46,10 +49,18 @@ export default function LNavbar({ onOpen }: LNavbarProps) {
       transition={{ duration: 0.25, ease: "easeOut" }}
     >
       <div className="container">
-        <button type="button" onClick={onOpen} className="md:hidden">
+        <button
+          type="button"
+          onClick={onOpen}
+          className="-ml-2 flex size-11 items-center justify-center md:hidden"
+          aria-label="Abrir menu"
+          aria-haspopup="dialog"
+          aria-expanded={open}
+          aria-controls="menu-lateral"
+        >
           <Image
             src="/icons/menu_icon_black.svg"
-            alt="Abrir menu lateral"
+            alt=""
             width={0}
             height={0}
             className="h-7 w-auto"
@@ -57,10 +68,13 @@ export default function LNavbar({ onOpen }: LNavbarProps) {
         </button>
 
         <div className="dev-logo">
-          <Link href="/">
+          <Link
+            href="/"
+            className="flex size-11 items-center justify-center md:size-auto md:justify-start"
+          >
             <Image
               src="/icon.svg"
-              alt="Edu, The Dev"
+              alt={`${site.name}, página inicial`}
               width={0}
               height={0}
               className="h-9 4xl:h-10 w-auto"
@@ -76,10 +90,11 @@ export default function LNavbar({ onOpen }: LNavbarProps) {
               <li key={item.name}>
                 <Link
                   href={item.href}
+                  aria-current={isActive ? "location" : undefined}
                   className={`block px-0 py-2 transition-all duration-200 ${
                     isActive
                       ? "text-dev-black/95 font-semibold"
-                      : "text-dev-gray/90 hover:text-gray-800"
+                      : "text-dev-gray hover:text-gray-800"
                   }`}
                 >
                   {item.name}
@@ -89,11 +104,12 @@ export default function LNavbar({ onOpen }: LNavbarProps) {
           })}
         </ul>
 
-        <div className="flex justify-self-end gap-4">
+        <div className="-mr-2.5 flex justify-self-end md:mr-0 md:gap-4">
           <a
-            href="https://www.linkedin.com/in/eduardohcm/"
+            href={site.linkedin}
             target="_blank"
             rel="noreferrer"
+            className="flex size-11 items-center justify-center md:size-auto"
           >
             <Image
               src="/icons/linkedin_icon_black.svg"
@@ -105,9 +121,10 @@ export default function LNavbar({ onOpen }: LNavbarProps) {
           </a>
 
           <a
-            href="https://github.com/MachadoEduardo"
+            href={site.github}
             target="_blank"
             rel="noreferrer"
+            className="flex size-11 items-center justify-center md:size-auto"
           >
             <Image
               src="/icons/github_icon_black.svg"

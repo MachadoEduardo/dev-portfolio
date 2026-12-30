@@ -21,8 +21,12 @@ export default function SkillsIcons() {
     <div className="skills-icons">
       <div className="skills-track py-8">
         {[...icons, ...icons].map((item, index) => (
-          <div key={index} className="skills-item">
-            <i className={item.icon} />
+          <div
+            key={index}
+            className="skills-item"
+            aria-hidden={index >= icons.length || undefined}
+          >
+            <i className={item.icon} aria-hidden="true" />
             <span className="tooltip">{item.name}</span>
           </div>
         ))}

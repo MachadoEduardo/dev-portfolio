@@ -3,6 +3,7 @@
 import { useRef, useCallback } from "react";
 import Image from "next/image";
 import Button from "@/src/components/Button";
+import Chevron from "@/src/components/Button/Chevron";
 
 import {
   motion,
@@ -90,12 +91,7 @@ export function Projects() {
               className="button-projects-swiper"
               aria-label="Projeto anterior"
             >
-              <Image
-                src="/icons/chevron_left_icon_white.svg"
-                alt=""
-                width={40}
-                height={40}
-              />
+              <Chevron direction="left" />
             </button>
 
             <button
@@ -103,12 +99,7 @@ export function Projects() {
               className="button-projects-swiper"
               aria-label="Próximo projeto"
             >
-              <Image
-                src="/icons/chevron_right_icon_white.svg"
-                alt=""
-                width={40}
-                height={40}
-              />
+              <Chevron direction="right" />
             </button>
           </div>
         </motion.div>
@@ -132,16 +123,17 @@ export function Projects() {
             {projects.map((project) => (
               <SwiperSlide key={project.id}>
                 <article className="project-slide">
-                  <div className="projet-mockup">
-                    <Image
-                      src={project.mockupSrc}
-                      alt={project.mockupAlt}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 50vw"
-                      className="object-cover"
-                      priority={project.id === projects[0].id}
-                    />
-                  </div>
+                  {project.mockupSrc && (
+                    <div className="project-mockup">
+                      <Image
+                        src={project.mockupSrc}
+                        alt={project.mockupAlt ?? ""}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 50vw"
+                        className="object-cover"
+                      />
+                    </div>
+                  )}
 
                   <div className="about-project">
                     <ul
@@ -159,9 +151,14 @@ export function Projects() {
 
                     <p>{project.description}</p>
 
-                    <Button href={project.href} variant="secondary">
-                      Ver código
-                    </Button>
+                    <div className="flex flex-wrap gap-3">
+                      {project.demoHref && (
+                        <Button href={project.demoHref}>Ver projeto</Button>
+                      )}
+                      <Button href={project.href} variant="secondary">
+                        Ver código
+                      </Button>
+                    </div>
                   </div>
                 </article>
               </SwiperSlide>

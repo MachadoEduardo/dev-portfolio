@@ -1,39 +1,24 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
   --font-dmsans: var(--font-dmsans), sans-serif;
-  --font-gowun: var(--font-gowun), serif;
   --font-spacegrot: var(--font-spacegrot), sans-serif;
 
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-dmsans), sans-serif;
 
   --color-dev-main: #18175b;
   --color-dev-secondary: #4845d5;
   --color-dev-black: #0f0f0f;
-  --color-dev-gray: #737373;
+  --color-dev-secondary-light: #8b89f0;
+  --color-dev-gray: #6b6b6b;
   --color-dev-white: #E0E0E0;
 
-  --text-xsm: 0.825rem;
+  --text-xsm: 0.875rem;
 
   --breakpoint-2xl: 85.375rem; /* 1366px */
   --breakpoint-3xl: 90rem;     /* 1440px */
   --breakpoint-4xl: 100rem;    /* 1600px */
   --breakpoint-5xl: 116rem;   /* 1856px */
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body,
@@ -98,7 +83,7 @@ p,
 li,
 pre,
 button {
-  @apply font-dmsans text-xsm lg:text-xs xl:text-sm 4xl:text-base;
+  @apply font-dmsans text-base lg:text-sm 4xl:text-base;
 
   strong {
     @apply font-semibold;
@@ -211,7 +196,7 @@ section, .container {
   @apply
     w-max flex items-center justify-center
     px-4 sm:px-6 py-1.5 4xl:py-2
-    text-xs 4xl:text-sm
+    text-sm 4xl:text-sm
     font-spacegrot font-bold
     rounded-md 4xl:rounded-lg
     transition-all duration-300
@@ -234,24 +219,40 @@ section, .container {
     hover:border-dev-black/20;
 }
 
-.section-home-hero { 
-  @apply lg:h-[calc(100vh-3rem)] w-full flex justify-center;
+.section-home-hero {
+  @apply w-full flex items-center lg:min-h-[calc(100vh-3rem)] 4xl:min-h-[calc(100vh-3.5rem)];
 
-  .home-hero-banner {
-    @apply lg:h-full w-full;
+  .home-hero-content {
+    @apply flex flex-col gap-8 pt-8 lg:grid lg:grid-cols-2 lg:items-center lg:pt-0;
   }
 
-  picture {
-    @apply flex items-end h-full;
+  h1 {
+    @apply font-spacegrot font-bold text-dev-main;
+  }
+
+  .home-hero-role {
+    @apply mt-2 text-xl lg:text-2xl 4xl:text-3xl font-semibold text-dev-main;
+  }
+
+  .home-hero-headline {
+    @apply mt-4 max-w-120 text-base lg:text-lg text-dev-black/80;
+  }
+
+  .home-hero-actions {
+    @apply mt-6 flex flex-wrap gap-3;
   }
 
   img {
-    @apply w-full h-auto lg:w-auto lg:h-full mx-auto;
+    @apply mx-auto h-auto w-auto max-w-full max-h-[70vh] lg:max-h-[calc(100vh-4rem)] lg:self-end;
   }
 }
 
 .section-about-me {
   @apply bg-dev-black py-16 lg:py-12 4xl:py-20;
+
+  .section-top-legend {
+    @apply text-dev-secondary-light;
+  }
 
   .container {
     @apply flex flex-col gap-x-8 lg:grid lg:grid-cols-2;
@@ -260,7 +261,7 @@ section, .container {
       @apply my-8 lg:mt-12 lg:mb-6 xl:mb-10 4xl:mb-16;
 
       .summary-about-me {
-        @apply text-justify text-dev-white/70 flex flex-col gap-y-6;
+        @apply text-dev-white/70 flex flex-col gap-y-6;
       }
     }
 
@@ -295,13 +296,13 @@ section, .container {
           &:not(.period):hover {
             .timeline-marker {
               &::before {
-                @apply border-dev-main bg-transparent;
+                @apply border-dev-secondary-light bg-transparent;
               }
             }
           }
     
           .timeline-info {
-            @apply font-bold text-xsm xl:text-xs 4xl:text-sm text-dev-white uppercase whitespace-nowrap mb-2;
+            @apply font-bold text-xsm xl:text-sm 4xl:text-sm text-dev-white uppercase whitespace-nowrap mb-2;
             letter-spacing: 3px;
           }
     
@@ -310,7 +311,7 @@ section, .container {
     
             &::before {
               content: "";
-              @apply absolute top-1 left-0 block size-3.75 rounded-full border-[3px] border-transparent bg-dev-main transition-all duration-300 ease-in-out;
+              @apply absolute top-1 left-0 block size-3.75 rounded-full border-[3px] border-transparent bg-dev-secondary-light transition-all duration-300 ease-in-out;
             }
     
             &::after {
@@ -433,10 +434,10 @@ section, .container {
     .skills-track {
       @apply w-fit flex items-center gap-16 will-change-transform;
       animation: skills-scroll 28s linear infinite;
+    }
 
-      .skills-icons:hover .skills-track {
-        animation-play-state: paused;
-      }
+    &:hover .skills-track {
+      animation-play-state: paused;
     }
 
     .skills-item {
@@ -452,7 +453,7 @@ section, .container {
 
       .tooltip {
         @apply absolute -bottom-10 left-1/2 -translate-x-1/2 
-              whitespace-nowrap rounded bg-black px-2 py-1 text-xs text-white
+              whitespace-nowrap rounded bg-black px-2 py-1 text-sm text-white
               opacity-0 transition-all duration-200 translate-y-1;
       }
 
@@ -460,6 +461,27 @@ section, .container {
         @apply opacity-100 translate-y-0 pb-4;
       }
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-icons {
+    .skills-track {
+      @apply w-full flex-wrap justify-center gap-8;
+      animation: none;
+    }
+
+    .skills-item[aria-hidden="true"] {
+      display: none;
+    }
+  }
+}
+
+/* Sem JavaScript, o estado inicial das animações (inline, opacity 0) não pode esconder o conteúdo. */
+@media (scripting: none) {
+  section [style*="opacity"] {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 
@@ -556,16 +578,16 @@ section, .container {
     @apply text-dev-black;
   }
 
+  .projects-top-pagination {
+    @apply flex shrink-0 items-center justify-end gap-2 sm:gap-4 pt-8 lg:pt-0;
+
+    .button-projects-swiper {
+      @apply flex size-11 items-center justify-center text-dev-black border border-dev-gray cursor-pointer hover:bg-dev-white/50 duration-200;
+    }
+  }
+
   .projects-content {
     @apply overflow-hidden;
-
-    .projects-top-pagination {
-      @apply flex items-center justify-end gap-4 pt-8 lg:pt-0;
-
-      .button-projects-swiper {
-        @apply border border-dev-white/80 p-0.5 4xl:p-1 cursor-pointer hover:bg-dev-white/25 duration-200;
-      }
-    }
 
     .swiper {
       @apply overflow-x-hidden;
@@ -577,7 +599,7 @@ section, .container {
       min-width: 0;
       overflow: hidden;
 
-      .projet-mockup {
+      .project-mockup {
         @apply relative w-full overflow-hidden;
         aspect-ratio: 16 / 9;
         transform-origin: center top;
@@ -585,14 +607,14 @@ section, .container {
       }
 
       .about-project {
-        @apply relative lg:max-w-xl text-justify flex flex-col items-start gap-3 3xl:gap-5 mx-auto pt-10 lg:pt-0;
+        @apply relative lg:max-w-xl flex flex-col items-start gap-3 3xl:gap-5 mx-auto pt-10 lg:pt-0;
         min-width: 0;
 
         .project-techs {
           @apply flex flex-wrap gap-3 lg:gap-2 4xl:gap-3;
 
           span {
-            @apply text-xsm lg:text-xs xl:text-xsm 4xl:text-sm text-dev-black/80 border border-dev-black/40 px-4 lg:px-2.5 4xl:px-4 py-0.5;
+            @apply text-xsm lg:text-sm xl:text-xsm 4xl:text-sm text-dev-black/80 border border-dev-black/40 px-4 lg:px-2.5 4xl:px-4 py-0.5;
           }
         }
 
@@ -622,7 +644,7 @@ section, .container {
       @apply flex justify-center lg:mt-4 4xl:mt-8;
 
       .swiper-pagination-bullet {
-        @apply bg-dev-white opacity-35;
+        @apply bg-[#8a8a8a] opacity-100;
       }
 
       .swiper-pagination-bullet-active {
@@ -681,7 +703,7 @@ section, .container {
 
     .testimonial-prev,
     .testimonial-next {
-      @apply cursor-pointer;
+      @apply flex h-11 w-7 items-center justify-center text-dev-black cursor-pointer;
     }
 
     .testimonial-card {
@@ -809,12 +831,12 @@ section, .container {
         }
 
         .dot {
-          @apply size-1.5 bg-dev-main rounded-full mb-1.5;
+          @apply size-1.5 bg-dev-secondary-light rounded-full mb-1.5;
         }
       }
 
       .footer-position {
-        @apply text-xsm lg:text-xs xl:text-sm text-dev-white/70;
+        @apply text-xsm lg:text-sm xl:text-sm text-dev-white/70;
       }
     }
 
@@ -822,7 +844,11 @@ section, .container {
       @apply flex flex-col sm:flex-row sm:items-center md:justify-end lg:justify-center gap-4 xl:gap-x-8 gap-y-6;
 
       li, a {
-        @apply text-xsm lg:text-xs xl:text-sm text-dev-white/70;
+        @apply text-sm text-dev-white/70;
+      }
+
+      a {
+        @apply inline-block py-0.5;
       }
     }
 
@@ -833,7 +859,7 @@ section, .container {
         @apply flex justify-self-end gap-x-3;
 
         a {
-          @apply block;
+          @apply flex size-6 items-center justify-center;
 
           img {
             @apply h-5 w-auto cursor-pointer;
@@ -843,7 +869,7 @@ section, .container {
     }
 
     .footer-copyright {
-      @apply text-xsm lg:text-xs xl:text-sm text-dev-white/70 my-auto;
+      @apply text-xsm lg:text-sm xl:text-sm text-dev-white/70 my-auto;
     }
   }
 }

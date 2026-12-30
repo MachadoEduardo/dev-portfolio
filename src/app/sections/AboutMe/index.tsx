@@ -16,7 +16,7 @@ import SkillsIcons from "@/src/components/SkillsIcons";
 const timeline = [
   {
     date: "Maio 2026",
-    text: "Atuando na MMTech - Desenvolvedor Fullstack",
+    text: "Atuando na MM Tech - Desenvolvedor Full Stack",
   },
   {
     date: "Agosto 2025",
@@ -173,7 +173,7 @@ export default function AboutMe() {
           <div className="summary-experience-container">
             <div className="summary-about-me">
               <motion.p style={paragraph1}>
-                Sou <strong>Desenvolvedor Fullstack</strong> na MM Tech, no
+                Sou <strong>Desenvolvedor Full Stack</strong> na MM Tech, no
                 squad de <strong>Inovação e Eficiência Operacional</strong>.
                 Atuo na criação de aplicações web, automações e integrações com
                 foco em <strong>Inteligência Artificial</strong>, conectando
@@ -184,10 +184,10 @@ export default function AboutMe() {
               <motion.p style={paragraph2}>
                 Trabalho com{" "}
                 <strong>React, Next.js, Node.js, Python, Laravel</strong> e
-                bancos relacionais, participando desde a modelagem técnica até
-                a entrega em ambiente corporativo. Valorizo código claro,
-                integração entre sistemas, versionamento com Git e ambientes
-                reproduzíveis com Docker.
+                bancos relacionais. Criei sozinho um módulo de análise de limite
+                com motor de decisão, atuei na automação da conferência de notas
+                fiscais e participei do módulo de planejamento estratégico,
+                que centraliza os indicadores da empresa.
               </motion.p>
 
               <motion.p style={paragraph3}>
