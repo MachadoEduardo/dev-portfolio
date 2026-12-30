@@ -71,6 +71,8 @@ export function createPaperSea(canvas: HTMLCanvasElement, links: Element[]) {
   function drawSea(time: number) {
     const { width, height } = size;
     const density = width < 600 ? 0.62 : 1;
+    // Metade do espaço entre colunas: pontos vizinhos não se fundem.
+    const largestRadius = width / COLUMNS / 2;
     context.fillStyle = colors.dot;
     context.beginPath();
     for (let row = 0; row < ROWS; row++) {
@@ -86,12 +88,13 @@ export function createPaperSea(canvas: HTMLCanvasElement, links: Element[]) {
         );
         const sideFade = 1 - Math.abs((dotX / width) * 2 - 1) ** 6;
         const bottomFade = clamp((height - dotY) / 40, 0, 1);
-        const radius =
+        const wantedRadius =
           (2.5 + water * 6.5 + shadow * 3.6) *
           Math.min(1.9, 5 / z) *
           density *
           sideFade *
           bottomFade;
+        const radius = Math.min(wantedRadius, largestRadius);
         if (radius < 0.25) continue;
         context.moveTo(dotX + radius, dotY);
         context.arc(dotX, dotY, radius, 0, Math.PI * 2);
