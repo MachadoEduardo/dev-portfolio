@@ -4,7 +4,8 @@ import Hero from '@/src/app/sections/Hero'
 import AboutMe from './sections/AboutMe';
 import Testimonials from './sections/Testimonials';
 import Contact from './sections/Contact';
-import { Projects } from './sections/Projects';
+import Projects from './sections/Projects';
+import RumoDemo from './sections/RumoDemo';
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -36,6 +37,7 @@ export default function Home() {
       <Hero/>
       <AboutMe/>
       <Projects/>
+      <RumoDemo/>
       <Testimonials/>
       <Contact/>
     </div>
